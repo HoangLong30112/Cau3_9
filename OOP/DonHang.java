@@ -73,10 +73,22 @@ public class DonHang
         this.phiGiaoHang = phiGiaoHang;
     }
 
+    public String xephangTaiXe(){
+        if(taiXe.getSochuyenGiao() > 20){
+            return "Xuất xắc";
+        } if(taiXe.getSochuyenGiao() > 12){
+            return "Tốt";
+        }else if(taiXe.getSochuyenGiao() > 7){
+            return "Khá";
+        }
+        return "Mới vào nghề";
+    }
+
     public void hienThiHoaDon() {
         System.out.println("\n===== HÓA ĐƠN ĐƠN HÀNG =====");
         System.out.println("Mã đơn hàng: " + getMaDon());
         System.out.println("Tài xế giao hàng: " + getTaiXe());
+        System.out.println("Hạng tài xế: " + xephangTaiXe());
         System.out.println("\nDanh sách món ăn:");
         for (MonAn d : dsMonAn) {
             System.out.println(" - " + d);
